@@ -18,5 +18,13 @@
     <ClCompile Include="KP.c">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="calculations.c">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="calculations.h">
+      <Filter>Исходные файлы</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
