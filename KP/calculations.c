@@ -1,4 +1,5 @@
 #include "calculations.h"
+#include <math.h>
 double Q(double x) {
 	if (x >= 2 && x < 3)
 		return 6 * sqrt(x - 3 + 1) + 5;
@@ -8,12 +9,9 @@ double Q(double x) {
 		return 0.25 * pow((x - 10), 2) + 55;
 }
 
-double control_Q(double Q1, double Q2) {
-	double dif = fabs(Q2 - Q1);
+int control_Q(double Q) {
+	double dif = fabs(Q - 50.0);
 	if (dif <= 10)
-		return 1;
-	if (dif > 10 && dif < 30)
-		return 2;
-	if (dif >= 30)
 		return 0;
+	return 1;
 }
