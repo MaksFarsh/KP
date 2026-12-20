@@ -140,7 +140,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="calculations.c" />
+    <ClCompile Include="file_processing.c" />
     <ClCompile Include="KP.c" />
+    <ClCompile Include="menu.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="calculations.h" />

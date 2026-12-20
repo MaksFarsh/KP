@@ -21,6 +21,12 @@
     <ClCompile Include="calculations.c">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="menu.c">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="file_processing.c">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="calculations.h">
