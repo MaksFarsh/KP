@@ -161,15 +161,11 @@ $$
 
 ![Блок-схема KP.c](flowcharts/01_KP.png)
 
-[Открыть блок-схему KP.c в SVG](flowcharts/01_KP.svg)
-
 ### 9.2. Файл `menu.c`
 
 Схема отражает инициализацию настроек, обработку выбора пользователя, выполнение пунктов меню и возврат к отображению меню до выбора команды завершения.
 
 ![Блок-схема menu.c](flowcharts/02_menu.png)
-
-[Открыть блок-схему menu.c в SVG](flowcharts/02_menu.svg)
 
 ### 9.3. Файл `file_processing.c`
 
@@ -177,15 +173,11 @@ $$
 
 ![Блок-схема file_processing.c](flowcharts/03_file_processing.png)
 
-[Открыть блок-схему file_processing.c в SVG](flowcharts/03_file_processing.svg)
-
 ### 9.4. Файл `calculations.c`
 
 Схема отражает вычисление `Q` по трём ветвям кусочной функции, а также определение состояния измерения по абсолютному отклонению от `Q0`.
 
 ![Блок-схема calculations.c](flowcharts/04_calculations.png)
-
-[Открыть блок-схему calculations.c в SVG](flowcharts/04_calculations.svg)
 
 ## 10. Контрольный пример
 
