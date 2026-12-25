@@ -1,9 +1,10 @@
-﻿#include "calculations.h"
+﻿#include "menu.h"
 #include <stdio.h>
 
 // Организует взаимодействие с пользователем и настройку параметров программы.
-int run_menu(char* fname) {
+int run_menu() {
 	int choice;
+	char name[256] = "data.txt";
 	Settings settings = {
 	50.0,
 	10.0,
@@ -39,14 +40,14 @@ int run_menu(char* fname) {
 			break;
 
 		case 2:
-			process_file(fname, settings);
+			process_file(name, settings);
 			break;
 
 		case 3:
 			printf("Введите имя файла: ");
 
-			if (scanf("%255s", fname) == 1) {
-				process_file(fname, settings);
+			if (scanf("%255s", name) == 1) {
+				process_file(name, settings);
 			}
 			else {
 				puts("Ошибка ввода имени файла!");
@@ -131,8 +132,8 @@ int run_menu(char* fname) {
 }
 
 // Выводит значение Q и состояние измерения.
-void print_result(double x, double q, Settings settings) {
-	if (check_state(q, settings) == NORMAL)
+void print_result(double x, double q, MeasurementState state) {
+	if (state == NORMAL)
 		printf("\nX: %.2lf, Q: %.2lf, НОРМА!\n", x, q);
 	else
 		printf("\nX: %.2lf, Q: %.2lf, ТРЕВОГА!\n", x, q);

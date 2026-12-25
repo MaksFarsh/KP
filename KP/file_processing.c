@@ -1,4 +1,5 @@
 ﻿#include "calculations.h"
+#include "menu.h"
 #include <stdio.h>
 #include <math.h>
 
@@ -17,7 +18,6 @@ int process_file(const char* fname, Settings settings) {
     return result;
 }
 
-// Последовательно обрабатывает значения X из потока и рассчитывает статистику.
 int process_stream(FILE* fp, Settings settings, int stop_on_zero) {
     double x, q;
     double prev_q = 0;
@@ -25,27 +25,18 @@ int process_stream(FILE* fp, Settings settings, int stop_on_zero) {
     int count = 0;
     int invalid_count = 0;
     int has_prev = 0;
+    int has_diff = 0;
     int result;
-    int ch;
-    int valid_line;
 
     while ((result = fscanf(fp, "%lf", &x)) != EOF) {
-
-        if (result == 1 && stop_on_zero && x == 0) {
+        if (result != 1) {
+            puts("\nНекорректная запись. Обработка остановлена.");
+            invalid_count++;
             break;
         }
 
-        valid_line = (result == 1);
-
-        while ((ch = fgetc(fp)) != '\n' && ch != EOF) {
-            if (ch != ' ' && ch != '\t' && ch != '\r')
-                valid_line = 0;
-        }
-
-        if (!valid_line) {
-            puts("\nНекорректная запись — пропуск.");
-            invalid_count++;
-            continue;
+        if (stop_on_zero && x == 0) {
+            break;
         }
 
         if (x < settings.x_min || x > settings.x_max) {
@@ -57,23 +48,32 @@ int process_stream(FILE* fp, Settings settings, int stop_on_zero) {
 
         q = calculate_q(x);
 
-        print_result(x, q, settings);
+        MeasurementState state = check_state(q, settings);
+        print_result(x, q, state);
 
         if (has_prev) {
             dif = fabs(q - prev_q);
             sum += dif;
 
-            if (count == 1 || dif > max)
+            if (!has_diff) {
                 max = dif;
-
-            if (count == 1 || dif < min)
                 min = dif;
+                has_diff = 1;
+            }
+            else {
+                if (dif > max)
+                    max = dif;
+
+                if (dif < min)
+                    min = dif;
+            }
         }
 
         prev_q = q;
         has_prev = 1;
         count++;
     }
+
     if (ferror(fp)) {
         puts("\nОшибка при чтении потока данных!");
         return 1;
@@ -87,7 +87,7 @@ int process_stream(FILE* fp, Settings settings, int stop_on_zero) {
         printf("\nКоличество некорректных записей: %d", invalid_count);
     }
 
-    if (count > 1) {
+    if (has_diff) {
         printf("\nСредний абсолютный прирост: %.2lf", sum / (count - 1));
         printf("\nМаксимальный прирост: %.2lf", max);
         printf("\nМинимальный прирост: %.2lf\n", min);

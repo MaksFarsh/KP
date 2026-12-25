@@ -21,14 +21,8 @@ double calculate_q(double x);
 // Определяет состояние измерения по отклонению от Q0
 MeasurementState check_state(double q, Settings settings);
 
-// Запускает главное меню программы
-int run_menu(char* fname);
-
 // Открывает файл и передаёт поток на обработку
 int process_file(const char* fname, Settings settings);
-
-// Выводит результат измерения и его состояние
-void print_result(double x, double q, Settings settings);
 
 // Обрабатывает поток данных и рассчитывает статистику
 int process_stream(FILE* fp, Settings settings, int stop_on_zero);
