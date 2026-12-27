@@ -33,7 +33,7 @@ double stat_min_increment(double* q_values, int n) {
 }
 
 // Вычисляет максимальный абсолютный прирост между соседними значениями Q.
-double stat_max_increment(const double* q_values, int n) {
+double stat_max_increment(double* q_values, int n) {
     if (q_values == NULL || n < 2)
         return NAN;
 
