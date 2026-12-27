@@ -4,7 +4,7 @@
 #include <math.h>
 
 // Открывает файл с данными и передаёт его на обработку.
-int process_file(const char* fname, Settings settings) {
+int process_file(const char* fname, Settings settings, double* q_values, int capacity, int* out_n) {
     FILE* fp = fopen(fname, "rt");
 
     if (fp == NULL) {
@@ -12,21 +12,26 @@ int process_file(const char* fname, Settings settings) {
         return 1;
     }
 
-    int result = process_stream(fp, settings, 0);
+    int result = process_stream(fp, settings, 0, q_values, capacity, out_n);
 
     fclose(fp);
     return result;
 }
 
-int process_stream(FILE* fp, Settings settings, int stop_on_zero) {
+// Последовательно обрабатывает значения X и сохраняет рассчитанные Q в массив.
+int process_stream(FILE* fp, Settings settings, int stop_on_zero,
+    double* q_values, int capacity, int* out_n) {
+
     double x, q;
-    double prev_q = 0;
-    double sum = 0, max = 0, min = 0, dif;
-    int count = 0;
     int invalid_count = 0;
-    int has_prev = 0;
-    int has_diff = 0;
     int result;
+
+    if (fp == NULL || q_values == NULL || out_n == NULL || capacity <= 0) {
+        puts("\nОшибка: некорректные параметры обработки.");
+        return 1;
+    }
+
+    *out_n = 0;
 
     while ((result = fscanf(fp, "%lf", &x)) != EOF) {
         if (result != 1) {
@@ -46,32 +51,18 @@ int process_stream(FILE* fp, Settings settings, int stop_on_zero) {
             continue;
         }
 
+        if (*out_n >= capacity) {
+            puts("\nПереполнение массива! Дальнейшая обработка остановлена.");
+            break;
+        }
+
         q = calculate_q(x);
 
         MeasurementState state = check_state(q, settings);
         print_result(x, q, state);
 
-        if (has_prev) {
-            dif = fabs(q - prev_q);
-            sum += dif;
-
-            if (!has_diff) {
-                max = dif;
-                min = dif;
-                has_diff = 1;
-            }
-            else {
-                if (dif > max)
-                    max = dif;
-
-                if (dif < min)
-                    min = dif;
-            }
-        }
-
-        prev_q = q;
-        has_prev = 1;
-        count++;
+        q_values[*out_n] = q;
+        (*out_n)++;
     }
 
     if (ferror(fp)) {
@@ -79,18 +70,12 @@ int process_stream(FILE* fp, Settings settings, int stop_on_zero) {
         return 1;
     }
 
-    if (count == 0) {
+    if (*out_n == 0) {
         puts("\nПоток не содержит корректных данных!");
     }
     else {
-        printf("\nКоличество корректных измерений: %d", count);
-        printf("\nКоличество некорректных записей: %d", invalid_count);
-    }
-
-    if (has_diff) {
-        printf("\nСредний абсолютный прирост: %.2lf", sum / (count - 1));
-        printf("\nМаксимальный прирост: %.2lf", max);
-        printf("\nМинимальный прирост: %.2lf\n", min);
+        printf("\nКоличество корректных измерений: %d", *out_n);
+        printf("\nКоличество некорректных записей: %d\n", invalid_count);
     }
 
     return 0;

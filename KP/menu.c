@@ -1,9 +1,12 @@
 ﻿#include "menu.h"
+#include "statistics.h"
 #include <stdio.h>
 
 // Организует взаимодействие с пользователем и настройку параметров программы.
 int run_menu() {
 	int choice;
+	double q_values[MAX_SAMPLES];
+	int n = 0;
 	char name[256] = "data.txt";
 	Settings settings = {
 	50.0,
@@ -33,21 +36,24 @@ int run_menu() {
 		case 1:
 			puts("\nВведите значения X.");
 			puts("Для завершения введите 0.");
-
-			process_stream(stdin, settings, 1);
-
+			if (process_stream(stdin, settings, 1, q_values, MAX_SAMPLES, &n) == 0) {
+				print_statistics(q_values, n);
+			}
 			puts("\nВвод завершён.");
 			break;
 
 		case 2:
-			process_file(name, settings);
+			if (process_file(name, settings, q_values, MAX_SAMPLES, &n) == 0)
+				print_statistics(q_values, n);
 			break;
 
 		case 3:
 			printf("Введите имя файла: ");
 
 			if (scanf("%255s", name) == 1) {
-				process_file(name, settings);
+				if (process_file(name, settings, q_values, MAX_SAMPLES, &n) == 0) {
+					print_statistics(q_values, n);
+				}
 			}
 			else {
 				puts("Ошибка ввода имени файла!");
@@ -139,3 +145,16 @@ void print_result(double x, double q, MeasurementState state) {
 		printf("\nX: %.2lf, Q: %.2lf, ТРЕВОГА!\n", x, q);
 }
 
+// Выводит статистику абсолютных приростов значений Q.
+void print_statistics(double* q_values, int n) {
+	if (n < 2) {
+		puts("\nНедостаточно данных для расчёта статистики приростов.");
+		return;
+	}
+
+	printf("\nСредний абсолютный прирост: %.2lf", stat_mean_increment(q_values, n));
+
+	printf("\nМаксимальный прирост: %.2lf", stat_max_increment(q_values, n));
+
+	printf("\nМинимальный прирост: %.2lf\n", stat_min_increment(q_values, n));
+}

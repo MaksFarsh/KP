@@ -143,10 +143,12 @@
     <ClCompile Include="file_processing.c" />
     <ClCompile Include="KP.c" />
     <ClCompile Include="menu.c" />
+    <ClCompile Include="statistics.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="calculations.h" />
     <ClInclude Include="menu.h" />
+    <ClInclude Include="statistics.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

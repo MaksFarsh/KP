@@ -1,5 +1,6 @@
 #ifndef CALCULATIONS_H
 #define CALCULATIONS_H
+#define MAX_SAMPLES 1000
 #include <stdio.h>
 
 // Настройки контроля измерений
@@ -22,9 +23,9 @@ double calculate_q(double x);
 MeasurementState check_state(double q, Settings settings);
 
 // Открывает файл и передаёт поток на обработку
-int process_file(const char* fname, Settings settings);
+int process_file(const char* fname, Settings settings, double* q_values, int capacity, int* out_n);
 
 // Обрабатывает поток данных и рассчитывает статистику
-int process_stream(FILE* fp, Settings settings, int stop_on_zero);
+int process_stream(FILE* fp, Settings settings, int stop_on_zero, double* q_values, int capacity, int* out_n);
 #endif 
 
